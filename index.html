@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Тойға шақырту</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+padding:0;
+font-family:'Playfair Display',serif;
+background:linear-gradient(135deg,#fff8e7,#f3e2b3);
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+}
+
+.card{
+width:750px;
+background:white;
+padding:60px;
+text-align:center;
+border-radius:20px;
+box-shadow:0 10px 40px rgba(0,0,0,0.15);
+border:5px solid #d4af37;
+}
+
+/* сақина */
+
+.rings{
+font-size:60px;
+margin-bottom:20px;
+animation:ringMove 3s infinite alternate;
+}
+
+@keyframes ringMove{
+from{transform:translateX(-20px)}
+to{transform:translateX(20px)}
+}
+
+/* анимация */
+
+.fade{
+opacity:0;
+transform:translateY(30px);
+animation:fadeUp 1.5s forwards;
+}
+
+.fade:nth-child(1){animation-delay:0.3s}
+.fade:nth-child(2){animation-delay:1s}
+.fade:nth-child(3){animation-delay:2s}
+.fade:nth-child(4){animation-delay:3s}
+.fade:nth-child(5){animation-delay:4s}
+.fade:nth-child(6){animation-delay:5s}
+.fade:nth-child(7){animation-delay:6s}
+.fade:nth-child(8){animation-delay:7s}
+
+@keyframes fadeUp{
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+/* тақырып */
+
+.header{
+font-family:'Marck Script',cursive;
+font-size:70px;
+color:#c9a100;
+margin-bottom:20px;
+}
+
+.title{
+font-size:26px;
+color:#9c7b00;
+line-height:1.6;
+}
+
+.names{
+font-family:'Marck Script',cursive;
+font-size:70px;
+color:#b08d00;
+margin:25px 0;
+}
+
+.text{
+font-size:22px;
+line-height:1.7;
+color:#444;
+}
+
+.countdown{
+margin-top:40px;
+padding:20px;
+border-top:1px solid #d4af37;
+border-bottom:1px solid #d4af37;
+}
+
+.timer{
+font-size:28px;
+color:#b08d00;
+margin-top:10px;
+}
+
+.info{
+font-size:22px;
+margin-top:30px;
+}
+
+.place{
+margin-top:15px;
+font-size:22px;
+}
+
+.host{
+margin-top:30px;
+font-size:22px;
+color:#7a6000;
+}
+
+.footer{
+margin-top:40px;
+font-size:26px;
+color:#b08d00;
+font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="rings fade">
+💍 💍
+</div>
+
+<div class="header fade">
+Тойға шақырту
+</div>
+
+<div class="title fade">
+ҚҰРМЕТТІ <br>
+АҒАЙЫН-ТУЫС, БАУЫРЛАР,<br>
+ҚҰДА-ЖЕКЖАТ, НАҒАШЫ-ЖИЕН,<br>
+БӨЛЕЛЕР, ДОС-ЖАРАН,<br>
+ӘРІПТЕСТЕР!
+</div>
+
+<div class="text fade">
+СІЗДЕРДІ ҰЛЫМЫЗ БЕН КЕЛІНІМІЗ
+</div>
+
+<div class="names fade">
+Келдібек пен Гүлім
+</div>
+
+<div class="text fade">
+ОТАУ ТІГІП, ШАҢЫРАҚ КӨТЕРГЕН <br>
+ҮЙЛЕНУ ТОЙЫНА АРНАЛҒАН АҚ <br>
+ДАСТАРХАНЫМЫЗДЫҢ ҚАДІРЛІ <br>
+ҚОНАҒЫ БОЛУҒА ШАҚЫРАМЫЗ!
+</div>
+
+<div class="countdown fade">
+Тойдың басталуына дейін
+<div class="timer" id="timer"></div>
+</div>
+
+<div class="info fade">
+📅 Күні: <b>27.06.2026</b> <br>
+⏰ Уақыты: <b>18:00</b>
+</div>
+
+<div class="place fade">
+📍 Өтетін орны: <br>
+Преснов селосы <br>
+<b>«Орталық» мейрамханасы</b>
+</div>
+
+<div class="host fade">
+Той иелері: <br>
+Құрманғазы – Алма
+</div>
+
+<div class="footer fade">
+Сіздерді қуанышымызбен бөлісуге шақырамыз! <br>
+Келіңіздер, қадірлі қонақтар! <br>
+Қош келдіңіздер!
+</div>
+
+</div>
+
+<!-- Музыка -->
+<iframe width="0" height="0"
+src="https://www.youtube.com/embed/0iJQxH1m0NQ?autoplay=1&loop=1&playlist=0iJQxH1m0NQ"
+allow="autoplay">
+</iframe>
+
+<script>
+
+var weddingDate = new Date("June 27, 2026 18:00:00").getTime();
+
+setInterval(function(){
+
+var now = new Date().getTime();
+var distance = weddingDate - now;
+
+var days = Math.floor(distance/(1000*60*60*24));
+var hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+var minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+
+document.getElementById("timer").innerHTML =
+days+" күн "+hours+" сағат "+minutes+" минут";
+
+},1000);
+
+</script>
+
+</body>
+</html>
